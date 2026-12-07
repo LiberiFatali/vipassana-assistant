@@ -10,6 +10,7 @@ import { test } from "node:test";
 import { loadKnowledgeBase } from "../lib/knowledge.js";
 import { KNOWLEDGE_SYSTEM_PROMPT } from "../lib/system-prompt.js";
 import { buildFastPathSystemPrompt, parseSections, selectSections } from "../lib/sections.js";
+import { hasExactUrl } from "./url-assert.mjs";
 
 const FULL_KB = loadKnowledgeBase();
 
@@ -55,7 +56,7 @@ test("select: Vietnamese group sitting question selects section 14", () => {
   const out = selectSections("Thông tin về thiền chung offline tại Hà Nội?", "vi");
   assert.ok(out.includes("## 14-VI."), "contains VI section 14");
   assert.ok(out.includes("THIỀN CHUNG OFFLINE"), "contains group sitting heading");
-  assert.ok(out.includes("https://zalo.me/g/udknri223"), "contains Zalo link");
+  assert.ok(hasExactUrl(out, "https://zalo.me/g/udknri223"), "contains Zalo link");
 });
 
 test("select: English group sitting question selects section 14", () => {
